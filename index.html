@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Global Ledger — Saturday, 28 November 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    background: #f7f1e3;
+    color: #1c1a16;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { width: 1024px; height: 1024px; padding: 17px 28px 12px; }
+
+  /* ---------- masthead ---------- */
+  .top-line {
+    display: flex; justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif; font-size: 9px; letter-spacing: 2.2px;
+    text-transform: uppercase; color: #5c5546; padding-bottom: 6px;
+    border-bottom: 1px solid #1c1a16;
+  }
+  h1.masthead {
+    font-size: 52px; line-height: 1.04; text-align: center; font-weight: 700;
+    letter-spacing: 5px; padding: 5px 0 2px; color: #141210;
+  }
+  .tagline {
+    text-align: center; font-style: italic; font-size: 13px; color: #5c5546;
+    padding-bottom: 6px;
+  }
+  .gold-rule { height: 3px; background: #a67c00; }
+  .thin-rule { height: 1px; background: #1c1a16; margin-top: 2px; }
+
+  /* ---------- numbers strip ---------- */
+  .numbers {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: Arial, Helvetica, sans-serif; font-size: 10.5px;
+    border-bottom: 1px solid #1c1a16; padding: 4px 2px; margin-bottom: 9px;
+    color: #2a2721;
+  }
+  .numbers b { font-size: 11px; }
+  .numbers .up { color: #1e6b34; }
+  .numbers .down { color: #8f1d1d; }
+  .numbers .lbl { font-size: 8.5px; letter-spacing: 1.6px; color: #a67c00; font-weight: 700; }
+
+  /* ---------- heroes ---------- */
+  .heroes { display: flex; gap: 14px; }
+  .hero {
+    flex: 1; border-right: 1px solid #c9bfa5; padding-right: 14px;
+    display: flex; flex-direction: column;
+  }
+  .hero:last-child { border-right: none; padding-right: 0; }
+  .hero .art { width: 100%; height: 118px; display: block; }
+  .hero .kick {
+    font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; font-weight: 700;
+    letter-spacing: 1.8px; color: #8f1d1d; text-transform: uppercase; margin-top: 7px;
+  }
+  .hero h2 {
+    font-size: 16.5px; line-height: 1.18; font-weight: 700; margin: 3px 0 4px;
+  }
+  .hero p { font-size: 10px; line-height: 1.44; color: #2a2721; text-align: justify; }
+
+  /* ---------- section head ---------- */
+  .section-head {
+    display: flex; align-items: center; gap: 10px; margin: 8px 0 6px;
+    font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 2.4px; color: #141210; text-transform: uppercase;
+  }
+  .section-head::before, .section-head::after {
+    content: ""; flex: 1; height: 1px; background: #1c1a16;
+  }
+
+  /* ---------- cards ---------- */
+  .cards { display: flex; gap: 14px; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: 0; }
+  .card { padding: 6px 0 5px; border-top: 1px solid #c9bfa5; }
+  .card:first-child { border-top: none; padding-top: 0; }
+  .card .eyebrow {
+    font-family: Arial, Helvetica, sans-serif; font-size: 8px; font-weight: 700;
+    letter-spacing: 1.8px; color: #a67c00; text-transform: uppercase;
+  }
+  .card h3 { font-size: 13.5px; line-height: 1.2; font-weight: 700; margin: 1px 0 2px; }
+  .card p { font-size: 10px; line-height: 1.34; color: #2a2721; }
+
+  /* ---------- bottom band ---------- */
+  .bottom {
+    display: flex; gap: 16px; margin-top: 8px; padding-top: 8px;
+    border-top: 2px solid #1c1a16;
+  }
+  .map-box { width: 292px; flex: none; }
+  .map-box h3, .also h3 {
+    font-family: Arial, Helvetica, sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; color: #141210;
+  }
+  .map-wrap { position: relative; width: 292px; height: 155px; }
+  .map-wrap img { width: 292px; height: 155px; display: block; }
+  .pin {
+    position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+    border-radius: 50%; background: #8f1d1d; color: #fff;
+    font-family: Arial, Helvetica, sans-serif; font-size: 7px; font-weight: 700;
+    line-height: 11px; text-align: center; border: 1px solid #fff;
+  }
+  .pin-key { font-size: 8px; line-height: 1.4; color: #5c5546; margin-top: 3px; }
+  .pin-key b { color: #8f1d1d; }
+
+  .also { flex: 1; }
+  .also ol {
+    list-style: none; column-count: 2; column-gap: 16px;
+  }
+  .also li {
+    font-size: 9px; line-height: 1.3; color: #2a2721; margin-bottom: 3px;
+    break-inside: avoid;
+  }
+  .also li b { color: #8f1d1d; font-family: Arial, Helvetica, sans-serif; font-size: 9px; }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 6px; padding-top: 4px; border-top: 1px solid #1c1a16;
+    display: flex; justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif; font-size: 8.5px; letter-spacing: 1px;
+    color: #5c5546; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-line">
+    <span>Est. MMXXVI &mdash; Independent</span>
+    <span>Saturday, 28 November 2026</span>
+    <span>Vol. I &mdash; No. 1</span>
+  </div>
+  <h1 class="masthead">THE GLOBAL LEDGER</h1>
+  <div class="tagline">The world&rsquo;s news, verified &mdash; one day, one page.</div>
+  <div class="gold-rule"></div>
+  <div class="thin-rule"></div>
+
+  <div class="numbers">
+    <span class="lbl">BY THE NUMBERS &mdash; FRIDAY CLOSE</span>
+    <span>S&amp;P 500 <b>7,297.49</b> <span class="up">&#9650;1.6%</span></span>
+    <span>Nasdaq <b>24,129.50</b> <span class="up">&#9650;2.3%</span></span>
+    <span>Dow <b>50,774.94</b> <span class="up">&#9650;1.2%</span></span>
+    <span>Gold <b>$3,668</b> <span class="up">&#9650;2.9%</span></span>
+    <span>Bitcoin <b>$59,923</b> <span class="down">&#9660;1.0%</span></span>
+    <span>WTI <b>$83.08</b> <span class="down">&#9660;0.7%</span></span>
+    <span>US 10-yr <b>4.94%</b></span>
+  </div>
+
+  <section class="heroes">
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="118" fill="#1d2b45"/>
+        <circle cx="252" cy="24" r="13" fill="#f3ead2"/>
+        <circle cx="252" cy="24" r="19" fill="none" stroke="#f3ead2" stroke-opacity=".4"/>
+        <path d="M0 118 V78 L28 78 L28 62 L52 62 L52 88 L74 88 L74 54 L96 54 L96 88 L120 88 L120 66 L142 66 L142 88 L168 88 L168 58 L190 58 L190 88 L214 88 L214 70 L238 70 L238 88 L262 88 L262 76 L300 76 V118 Z" fill="#0e1728"/>
+        <path d="M20 96 Q90 30 150 44" fill="none" stroke="#e8b23a" stroke-width="2.5"/>
+        <path d="M280 96 Q210 26 150 44" fill="none" stroke="#e8b23a" stroke-width="2.5"/>
+        <g fill="#fff">
+          <circle cx="150" cy="44" r="4"/>
+          <path d="M150 32 L152.5 41 L162 41 L154.5 46.5 L157 56 L150 50.5 L143 56 L145.5 46.5 L138 41 L147.5 41 Z" fill="#ffd970"/>
+        </g>
+        <path d="M60 100 h180" stroke="#e8b23a" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="10" y="112" font-family="Arial" font-size="8" fill="#f3ead2" letter-spacing="2">RIYADH &mdash; INTERCEPTED</text>
+      </svg>
+      <div class="kick">Middle East &mdash; Lead</div>
+      <h2>Houthis strike Saudi Arabia; Riyadh missile intercepted</h2>
+      <p>Saudi defences intercepted a cruise missile aimed at Riyadh overnight and a ballistic missile fired towards Al-Shuqaiq in Jazan. The Houthis claimed attacks on King Khalid airport and energy sites, including Aramco&rsquo;s Jazan refinery. The Saudi-led coalition said it struck back at Houthi missile and drone sites on Saturday evening.</p>
+    </article>
+
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="118" fill="#eef3e6"/>
+        <circle cx="258" cy="26" r="16" fill="#e8b23a"/>
+        <rect x="18" y="58" width="20" height="42" fill="#1f4e79"/>
+        <rect x="44" y="66" width="20" height="34" fill="#2e7d32"/>
+        <rect x="70" y="80" width="20" height="20" fill="#8a8d90"/>
+        <rect x="104" y="58" width="20" height="42" fill="#1f4e79"/>
+        <rect x="130" y="66" width="20" height="34" fill="#2e7d32"/>
+        <rect x="156" y="80" width="20" height="20" fill="#8a8d90"/>
+        <rect x="196" y="30" width="86" height="58" rx="4" fill="#b98a2e"/>
+        <rect x="196" y="30" width="86" height="14" rx="4" fill="#8f6b1d"/>
+        <rect x="232" y="18" width="14" height="18" fill="#f7f1e3" stroke="#8f6b1d" transform="rotate(8 239 27)"/>
+        <path d="M235 28 L238 31 L244 24" fill="none" stroke="#1e6b34" stroke-width="2" transform="rotate(8 239 27)"/>
+        <text x="18" y="112" font-family="Arial" font-size="8" fill="#5c5546" letter-spacing="2">TAIPEI &mdash; KMT 11 &middot; DPP 10</text>
+      </svg>
+      <div class="kick">Asia &mdash; Election</div>
+      <h2>Taiwan votes: KMT 11, DPP 10, nuclear power back</h2>
+      <p>In Taiwan&rsquo;s 28 November local elections the KMT won 11 of 22 mayor and county posts, the DPP 10 and an independent one. The KMT kept Taipei; the DPP flipped Taichung and five more. Referendum No. 22 passed, 7,434,677 to 4,557,768, ending the &ldquo;nuclear-free homeland&rdquo; policy.</p>
+    </article>
+
+    <article class="hero">
+      <svg class="art" viewBox="0 0 300 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="118" fill="#f6e8d8"/>
+        <circle cx="150" cy="86" r="26" fill="#d97b2f"/>
+        <circle cx="150" cy="86" r="34" fill="none" stroke="#d97b2f" stroke-opacity=".35"/>
+        <path d="M0 118 V84 L30 84 L30 96 L60 96 L60 72 L90 72 L90 96 L120 96 L120 60 L150 60 L150 44 L180 44 L180 60 L210 60 L210 72 L240 72 L240 96 L270 96 L270 84 L300 84 V118 Z" fill="#5b4636"/>
+        <path d="M150 44 L150 26" stroke="#5b4636" stroke-width="2"/>
+        <path d="M150 26 L168 31 L150 36 Z" fill="#8f1d1d"/>
+        <path d="M120 60 Q150 34 180 60 Z" fill="#7a5c42"/>
+        <text x="10" y="112" font-family="Arial" font-size="8" fill="#f6e8d8" letter-spacing="2">MELBOURNE &mdash; NEW PREMIER</text>
+      </svg>
+      <div class="kick">Australia &mdash; Election</div>
+      <h2>Victoria: Liberals end 12 years of Labor</h2>
+      <p>The Liberal&ndash;National coalition won Victoria&rsquo;s state election, ending 12 years of Labor rule. Jess Wilson, 36, becomes the state&rsquo;s first female premier by popular vote and its youngest since federation. The ABC called 48 of 88 lower-house seats for the coalition; Labor&rsquo;s Ben Carroll conceded and lost his own seat.</p>
+    </article>
+  </section>
+
+  <div class="section-head">The Day in Brief</div>
+
+  <section class="cards">
+    <div class="col">
+      <article class="card">
+        <div class="eyebrow">Ukraine</div>
+        <h3>Russia claims 1,246 drones downed; 10 killed</h3>
+        <p>Russia said it shot down 1,246 Ukrainian drones overnight, 123 aimed at Moscow. Ukraine said 141 of 162 Russian drones were stopped; at least 10 civilians were killed, seven in a strike on Nizhyn.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Myanmar</div>
+        <h3>School airstrike kills at least 30</h3>
+        <p>A military airstrike on a school in a rebel-held village in Magway Region killed at least 30 people, including an infant and several children, a witness and an opposition spokesperson said.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Albania</div>
+        <h3>Independence Day protest turns violent</h3>
+        <p>Violence broke out at a student-led protest in Tirana as police used tear gas and water cannon on crowds demanding PM Edi Rama resign.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Israel</div>
+        <h3>Netanyahu offers to go second in unity deal</h3>
+        <p>Netanyahu said he would let Gadi Eisenkot lead a unity government first, offering to go second in a rotation after the inconclusive 27 October vote.</p>
+      </article>
+    </div>
+
+    <div class="col">
+      <article class="card">
+        <div class="eyebrow">Russia</div>
+        <h3>Magnitude 6.7 quake shakes Kamchatka</h3>
+        <p>A magnitude 6.7 quake struck 62 km north-northwest of Yelizovo at 13:15 UTC, 188 km deep. The USGS gave a green alert; no damage or tsunami warning.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Afghanistan</div>
+        <h3>Blast beside school kills 10 students</h3>
+        <p>An explosion at a mining explosives depot beside a school in Asadabad killed 10 students and injured 110, most of them children aged 10&ndash;14.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Gaza</div>
+        <h3>MSF: two staff killed in Gaza clinic strike</h3>
+        <p>MSF said an Israeli drone strike late on Friday killed two unarmed watchmen at its Gaza City clinic, bringing MSF staff killed in Gaza to 17.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Spain</div>
+        <h3>Spain votes tomorrow; right bloc favoured</h3>
+        <p>Spain holds a snap election on Sunday after a day of reflection. Final polls put the People&rsquo;s Party near 31.5%, the Socialists 29&ndash;30% and Vox about 18%.</p>
+      </article>
+    </div>
+
+    <div class="col">
+      <article class="card">
+        <div class="eyebrow">Myanmar</div>
+        <h3>Wedding venue strike kills about 20</h3>
+        <p>Airstrikes over several days killed dozens; about 20 died when a wedding venue was hit in Moe Bye on Saturday &mdash; a rescue group put the toll at 21, five of them children.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Honduras</div>
+        <h3>Bus crash kills at least 9</h3>
+        <p>At least nine people were killed and 28 injured on Saturday when a bus plunged into a ravine after hitting a pickup truck in Comayagua.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Markets</div>
+        <h3>Wall Street&rsquo;s best week since April 2025</h3>
+        <p>Stocks closed Friday&rsquo;s shortened session sharply higher: the S&amp;P 500 rose 1.6% to 7,297.49; for the week it gained 5.6%, its best since April 2025.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">Sport</div>
+        <h3>Brentford stun Manchester United 4&ndash;0</h3>
+        <p>Brentford beat Manchester United 4&ndash;0 at Old Trafford: Callum Wilson scored twice, Kristoffer Ajer and Kevin Schade added one each.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="map-box">
+      <h3>The World in One Day</h3>
+      <div class="map-wrap">
+        <img src="map.svg" alt="World map, equirectangular projection">
+        <span class="pin" style="left:62.97%;top:43.29%">1</span>
+        <span class="pin" style="left:83.78%;top:43.12%">2</span>
+        <span class="pin" style="left:90.28%;top:76.00%">3</span>
+        <span class="pin" style="left:58.47%;top:29.82%">4</span>
+        <span class="pin" style="left:76.97%;top:45.88%">5</span>
+        <span class="pin" style="left:55.50%;top:34.59%">6</span>
+        <span class="pin" style="left:59.78%;top:39.59%">7</span>
+        <span class="pin" style="left:94.00%;top:28.41%">8</span>
+        <span class="pin" style="left:69.75%;top:38.06%">9</span>
+        <span class="pin" style="left:48.97%;top:35.06%">10</span>
+        <span class="pin" style="left:25.66%;top:48.65%">11</span>
+        <span class="pin" style="left:34.41%;top:74.47%">12</span>
+        <span class="pin" style="left:49.38%;top:28.24%">13</span>
+        <span class="pin" style="left:81.56%;top:44.59%">14</span>
+        <span class="pin" style="left:53.16%;top:32.94%">15</span>
+        <span class="pin" style="left:29.78%;top:33.41%">16</span>
+      </div>
+      <div class="pin-key"><b>1</b> Riyadh &middot; <b>2</b> Taipei &middot; <b>3</b> Melbourne &middot; <b>4</b> Kyiv &middot; <b>5</b> Moe Bye &middot; <b>6</b> Tirana &middot; <b>7</b> Jerusalem &middot; <b>8</b> Kamchatka &middot; <b>9</b> Asadabad &middot; <b>10</b> Madrid &middot; <b>11</b> Comayagua &middot; <b>12</b> Montevideo &middot; <b>13</b> Manchester &middot; <b>14</b> Zhuhai &middot; <b>15</b> Bologna &middot; <b>16</b> Killington</div>
+    </div>
+
+    <div class="also">
+      <h3>Also in the News</h3>
+      <ol>
+        <li><b>YEMEN</b> &mdash; An airstrike on Sanaa early on Saturday wounded at least 15; another strike set a Red Sea port power plant on fire. (AP)</li>
+        <li><b>YEMEN</b> &mdash; An armed group boarded a cargo ship 64 nautical miles south-west of Balhaf, UKMTO said.</li>
+        <li><b>MOTOGP</b> &mdash; Bezzecchi won the Valencia sprint after M&aacute;rquez&rsquo;s Ducati caught fire on the grid; he finished 13th. (Reuters)</li>
+        <li><b>F1</b> &mdash; Russell took Qatar GP pole, 1:21.695, ahead of team-mate Antonelli by 0.128s. (F1)</li>
+        <li><b>GAZA</b> &mdash; An Israeli strike killed one person and wounded several in Gaza City, Shifa Hospital said. (AP)</li>
+        <li><b>FALKLANDS</b> &mdash; The sea tribunal rejected Argentina&rsquo;s bid 18&ndash;3 to halt the Sea Lion oil project. (UN)</li>
+        <li><b>DAVIS CUP</b> &mdash; Spain beat Britain 2&ndash;0 in Bologna to reach the final against Italy. (AP)</li>
+        <li><b>LIBERTADORES</b> &mdash; Palmeiras beat Estudiantes 1&ndash;0 to win a fourth title; Sosa scored in the 52nd minute. (Reuters)</li>
+        <li><b>NORSE ATLANTIC</b> &mdash; All flights stayed cancelled after the Norwegian operator filed for bankruptcy on Friday.</li>
+        <li><b>UNITED FIDELITY</b> &mdash; The failed bank&rsquo;s 22 branches reopened as First Citizens branches.</li>
+        <li><b>BLACK FRIDAY</b> &mdash; Shoppers turn to AI to find the best deals as the holiday spending season opens. (Reuters)</li>
+        <li><b>BUNDESLIGA</b> &mdash; K&ouml;ln 5&ndash;0 Elversberg; Paderborn 8&ndash;1 Schalke; Hamburg 0&ndash;0 Bayern; Stuttgart 2&ndash;2 Frankfurt.</li>
+        <li><b>LA LIGA</b> &mdash; Betis 0&ndash;1 Rayo; Elche 2&ndash;3 Atl&eacute;tico; M&aacute;laga 3&ndash;4 Athletic Club.</li>
+        <li><b>SERIE A</b> &mdash; Frosinone 3&ndash;0 Parma; Torino 1&ndash;2 Lazio; Venezia 0&ndash;0 Bologna.</li>
+        <li><b>LIGUE 1</b> &mdash; Brest 1&ndash;0 Paris FC; Angers 2&ndash;5 Lens.</li>
+        <li><b>ZHUHAI</b> &mdash; China&rsquo;s J-35A stealth jet landed ahead of Airshow China, for its first static display. (Xinhua)</li>
+        <li><b>RUGBY</b> &mdash; Wales beat Japan 40&ndash;10 at Twickenham, six tries, to finish ninth. (Reuters)</li>
+        <li><b>NEW ZEALAND</b> &mdash; A magnitude 5.5 quake struck off the East Coast of the North Island at 17:10 UTC. (GEOFON)</li>
+        <li><b>INDONESIA</b> &mdash; A magnitude 5.0 quake struck the Northern Molucca Sea at 21:14 UTC. (GEOFON)</li>
+        <li><b>SKIING</b> &mdash; Robinson beat Shiffrin by 0.11s to win the Killington giant slalom. (FIS)</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <span>All stories verified against primary sources for 28 November 2026</span>
+    <span>The Global Ledger &mdash; Page 1</span>
+  </footer>
+
+</div>
+</body>
+</html>
